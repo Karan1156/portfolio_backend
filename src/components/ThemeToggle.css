@@ -1,0 +1,109 @@
+.theme-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.toggle-track {
+  width: 60px;
+  height: 30px;
+  background: var(--surface);
+  border-radius: 30px;
+  position: relative;
+  transition: all 0.3s ease;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.toggle-track.light {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+}
+
+.toggle-track.dark {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+}
+
+.toggle-thumb {
+  width: 26px;
+  height: 26px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  transition: transform 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+  z-index: 2;
+}
+
+.toggle-track.dark .toggle-thumb {
+  transform: translateX(30px);
+  background: #1e293b;
+}
+
+.sun-icon, .moon-icon {
+  transition: all 0.3s ease;
+}
+
+.sun-icon {
+  color: #fbbf24;
+}
+
+.moon-icon {
+  color: #fbbf24;
+}
+
+.toggle-track.dark .sun-icon {
+  opacity: 0;
+}
+
+.toggle-icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  z-index: 1;
+}
+
+.sun-icon-large {
+  right: 6px;
+  color: #fbbf24;
+}
+
+.moon-icon-large {
+  left: 6px;
+  color: #fbbf24;
+  opacity: 0.5;
+}
+
+.toggle-track.dark .moon-icon-large {
+  opacity: 1;
+}
+
+.toggle-track.dark .sun-icon-large {
+  opacity: 0.5;
+}
+
+@media (max-width: 768px) {
+  .toggle-track {
+    width: 50px;
+    height: 26px;
+  }
+  
+  .toggle-thumb {
+    width: 22px;
+    height: 22px;
+  }
+  
+  .toggle-track.dark .toggle-thumb {
+    transform: translateX(25px);
+  }
+}
